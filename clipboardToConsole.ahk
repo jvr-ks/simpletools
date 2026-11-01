@@ -1,5 +1,5 @@
 ; clipboardToConsole.ahk
-#Requires AutoHotkey v2
+#Requires AutoHotkey >=2.0
 
 ;@Ahk2Exe-ConsoleApp
 

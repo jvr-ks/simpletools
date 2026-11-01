@@ -3,7 +3,7 @@
 #SingleInstance
 #Warn
 
-#Requires AutoHotkey v2
+#Requires AutoHotkey >=2.0
 
 clipSaved := ClipboardAll()
 

@@ -8,7 +8,7 @@
  *
   *********************************************************************************
 */
-#Requires AutoHotkey v2+
+#Requires AutoHotkey >=2.0
 
 #SingleInstance Force
 #Warn

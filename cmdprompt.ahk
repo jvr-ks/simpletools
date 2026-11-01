@@ -24,7 +24,6 @@
 ; AutoHotkey v1.1+
 
 
-
 #Warn
 #SingleInstance force
 
@@ -46,16 +45,4 @@ if (Errorlevel)
 
 sleep, 500
 exitApp
-
-
-
-
-
-
-
-
-
-
-
-
 

@@ -1,6 +1,6 @@
 ; translateViaGoogle2.ahk
 
-#Requires AutoHotkey v2
+#Requires AutoHotkey >=2.0
 
 #Warn
 #SingleInstance
@@ -28,7 +28,7 @@ tooltip "TranslateViaGoogle started!", OutputVarX + 50, OutputVarY
 
 hotkey "^t", askGoogle, "ON"
 
-SetTimer () => tooltip(), 3000
+SetTimer () => tooltip(), -3000
 
 return
 

@@ -14,7 +14,7 @@
 ; UNDER CONSTRUCTION!
 
 ; AHK 2
-#Requires AutoHotkey v2+
+#Requires AutoHotkey >=2.0+
 
 guiMain := gui("+Resize","AHK 2 builtin variables")
 

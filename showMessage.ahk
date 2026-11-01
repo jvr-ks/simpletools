@@ -21,7 +21,7 @@
   *********************************************************************************
 */
 
-#Requires AutoHotkey v2
+#Requires AutoHotkey >=2.0
 
 #Warn
 #SingleInstance force

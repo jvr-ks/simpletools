@@ -22,7 +22,7 @@
 */
 
 
-#Requires AutoHotkey v2
+#Requires AutoHotkey >=2.0
 
 ; From https://www.autohotkey.com/docs/v2/scripts/
 ; Context Sensitive Help in Any Editor (based on the v1 script by Rajat)
