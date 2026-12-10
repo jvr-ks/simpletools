@@ -27,6 +27,7 @@ MouseGetPos &OutputVarX, &OutputVarY
 tooltip "TranslateViaGoogle started!", OutputVarX + 50, OutputVarY
 
 hotkey "^t", askGoogle, "ON"
+hotkey "+^t", askGoogle, "ON"
 
 SetTimer () => tooltip(), -3000
 

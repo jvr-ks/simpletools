@@ -1,13 +1,14 @@
 @rem compile_cmdprompt.bat
+
 @echo off
 
-rem AHK 1
+rem AHK 2
 
 SET appname=cmdprompt
 
-call "C:\Program Files\AutoHotkey\Compiler\Ahk2Exe.exe" /in %appname%.ahk /out %appname%.exe /icon simpletools.ico /bin "C:\Program Files\AutoHotkey\Compiler\Unicode 64-bit.bin"
+rem call %appname%.exe remove
 
-if [%2]==upx call upx --best %appname%.exe
+call "C:\Program Files\AutoHotkey\Compiler\Ahk2Exe.exe" /in %appname%.ahk /out %appname%.exe /icon "simpletools.ico" /base "C:\Program Files\AutoHotkey\v2\AutoHotkey64.exe"
 
 echo | set /p dummyName="%appname%.exe, " >> _virusscanresults.txt
 call python _hidden\_virusscanSimpletools.py %appname% >> _virusscanresults.txt
@@ -18,7 +19,5 @@ if not [%1]==bulkVirusScan (
 
 )
 
-
-copy /y %appname%.ahk C:\___x2_wrk\_autohotkey\___allapps\apps\*.*
-
 echo %appname% compiled!
+

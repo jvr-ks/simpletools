@@ -21,28 +21,26 @@
  *
   *********************************************************************************
 */
-; AutoHotkey v1.1+
 
-
+#Requires AutoHotkey >=2.0
+#SingleInstance Force
 #Warn
-#SingleInstance force
 
-run, %comspec% /c cd > cd.tmp,, Min
-sleep, 2000
+;@Ahk2Exe-ConsoleApp
 
-curDir := ""
+Run(A_ComSpec ' /c cd > cd.tmp', , "Min")
+Sleep(2000)
 
-fileReadLine, curDir, cd.tmp, 1
-sleep, 1000
+curDir := Trim(FileRead("cd.tmp"), "`r`n")
 
-run, %comspec% /k, curDir
-sleep, 1000
+Run(A_ComSpec " /k", curDir)
+Sleep(1000)
 
-fileDelete, %curDir%\cd.tmp
+try {
+    FileDelete(curDir "\cd.tmp")
+} catch {
+    MsgBox('Failed to delete the temporary file "cd.tmp"')
+}
 
-if (Errorlevel)
-  msgbox, Failed to delete the temporary file "cd.tmp"
-
-sleep, 500
-exitApp
-
+Sleep(500)
+ExitApp()

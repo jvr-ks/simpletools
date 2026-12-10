@@ -1,9 +1,10 @@
 ; AhkVersionInfo.ahk
 
+#Requires AutoHotkey >=2.0
 #SingleInstance
 #Warn
 
-#Requires AutoHotkey >=2.0
+
 
 clipSaved := ClipboardAll()
 

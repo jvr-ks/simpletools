@@ -12,4 +12,4 @@ echo | set/p=%command% | clip
 rem read the clipboard and run the command 
 call getfromclip | %comspec% 
 
-
+timeout /T 5

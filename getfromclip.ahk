@@ -13,15 +13,16 @@
  * 
  *********************************************************************************
 */
-; AHK 1
 
-#NoEnv
+#Requires AutoHotkey >=2.0
+
+#SingleInstance Force
 #Warn
 
 ;@Ahk2Exe-ConsoleApp
 
-s := clipboard
-FileAppend %s%`n, *
+s := A_Clipboard
+FileAppend(s "`n", "*")
 
 exitApp
 
