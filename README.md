@@ -9,7 +9,8 @@ All files are licensed under the <a href="https://github.com/jvr-ks/simpletools/
 "console" are executables to be used at the command line.  
 "jarstarter.ahk" is usable now.  
 "brownout" is not yet in the list (hotkey is: \[Ctrl] + \[b], \[Shift] + \[Ctrl] + \[b]).  
-Besides "clipboardForce" all tools are AHK 2 now!   
+  
+All tools are AHK 2 now!   
   
 Name | Version | Description | Type | AHK | Year of creation  
 ------------ | ------------- | ------------- | ------------- | ------------- | -------------  
@@ -33,6 +34,7 @@ AhkVersionInfo | 1.00 | Shows installed Autohotkey 1 and 2 version numbers [Down
 ### Latest changes  
 Name | Modification / Issue  
 ------------ | -------------  
+clipboardForce | Converted to AHK 2
 clipboardForce | Uses the configurationfile "clipboardForce.ini"
 ClipToKeys | ClipToKeys replaced by [clipboardForce](https://github.com/jvr-ks/simpletools?tab=readme-ov-file#clipboardForce)
 pwEnterService | Move to a project of its own! [pwEnterService](https://github.com/jvr-ks/pwEnterService)
@@ -305,22 +307,22 @@ Virustotal virusscan results, please use [CTRL] + Click to open in a new window!
 
 
 
-[Virusscan at Virustotal, AhkVersionInfo.exe 64bit-exe, Check here]( https://www.virustotal.com/gui/url/35e1d501284bf5cf750976da4ad3a82e39fc797dd257477e46484a9a8ca6d4ba/detection/u-35e1d501284bf5cf750976da4ad3a82e39fc797dd257477e46484a9a8ca6d4ba-1796900452)  
-[Virusscan at Virustotal, AutohotkeyHelp2.exe 64bit-exe, Check here]( https://www.virustotal.com/gui/url/cd88a87c618d6c76bb885d99edcc8b6a339ea7f20dcb3715c9f31924cc7eff32/detection/u-cd88a87c618d6c76bb885d99edcc8b6a339ea7f20dcb3715c9f31924cc7eff32-1796900402)  
+[Virusscan at Virustotal, AhkVersionInfo.exe 64bit-exe, Check here]( https://www.virustotal.com/gui/url/35e1d501284bf5cf750976da4ad3a82e39fc797dd257477e46484a9a8ca6d4ba/detection/u-35e1d501284bf5cf750976da4ad3a82e39fc797dd257477e46484a9a8ca6d4ba-1797000115)  
+[Virusscan at Virustotal, AutohotkeyHelp2.exe 64bit-exe, Check here]( https://www.virustotal.com/gui/url/cd88a87c618d6c76bb885d99edcc8b6a339ea7f20dcb3715c9f31924cc7eff32/detection/u-cd88a87c618d6c76bb885d99edcc8b6a339ea7f20dcb3715c9f31924cc7eff32-1797000065)  
 [Virusscan at Virustotal, brownout.exe 64bit-exe, Check here]( https://www.virustotal.com/gui/url/ffcd0d74b9433cafead6f366853367c33901bafec3dfbc89d13a6e668dfb9e55/detection/u-ffcd0d74b9433cafead6f366853367c33901bafec3dfbc89d13a6e668dfb9e55-1791879531)  
 [Virusscan at Virustotal, ccompile_brownout.exe 64bit-exe, Check here]( internalvariables2.exe)  
 [Virusscan at Virustotal, clipToKeys.exe 64bit-exe, Check here]( https://www.virustotal.com/gui/url/cbc58b8c931c1d5f7fd4b79648a9f73ba4e8baa6973112b943f90d34dcb7f954/detection/u-cbc58b8c931c1d5f7fd4b79648a9f73ba4e8baa6973112b943f90d34dcb7f954-1747668804)  
-[Virusscan at Virustotal, clipboardForce.exe 64bit-exe, Check here]( https://www.virustotal.com/gui/url/1cc2a53c62f2f834c0c49812d9b65b8f2642cb1083c5034b9ef5877647af7783/detection/u-1cc2a53c62f2f834c0c49812d9b65b8f2642cb1083c5034b9ef5877647af7783-1796900559)  
-[Virusscan at Virustotal, clipboardToConsole.exe 64bit-exe, Check here]( https://www.virustotal.com/gui/url/41f1138450948a54f8a95709e6866841bef6cdaf768b635614d9b50fb533f150/detection/u-41f1138450948a54f8a95709e6866841bef6cdaf768b635614d9b50fb533f150-1796900502)  
-[Virusscan at Virustotal, clsidwin10.exe 64bit-exe, Check here]( https://www.virustotal.com/gui/url/55c6b3210a7edea5e4941207dabfa8dc31385fd0aafcd7718a18e7e0c93b8a31/detection/u-55c6b3210a7edea5e4941207dabfa8dc31385fd0aafcd7718a18e7e0c93b8a31-1796900609)  
-[Virusscan at Virustotal, cmdprompt.exe 64bit-exe, Check here]( https://www.virustotal.com/gui/url/de8e8d08260ad184d698d5877c18fddd9500b39492beeeea0732db785dadb2da/detection/u-de8e8d08260ad184d698d5877c18fddd9500b39492beeeea0732db785dadb2da-1796900658)  
+[Virusscan at Virustotal, clipboardForce.exe 64bit-exe, Check here]( https://www.virustotal.com/gui/url/1cc2a53c62f2f834c0c49812d9b65b8f2642cb1083c5034b9ef5877647af7783/detection/u-1cc2a53c62f2f834c0c49812d9b65b8f2642cb1083c5034b9ef5877647af7783-1797000673)  
+[Virusscan at Virustotal, clipboardToConsole.exe 64bit-exe, Check here]( https://www.virustotal.com/gui/url/41f1138450948a54f8a95709e6866841bef6cdaf768b635614d9b50fb533f150/detection/u-41f1138450948a54f8a95709e6866841bef6cdaf768b635614d9b50fb533f150-1797000165)  
+[Virusscan at Virustotal, clsidwin10.exe 64bit-exe, Check here]( https://www.virustotal.com/gui/url/55c6b3210a7edea5e4941207dabfa8dc31385fd0aafcd7718a18e7e0c93b8a31/detection/u-55c6b3210a7edea5e4941207dabfa8dc31385fd0aafcd7718a18e7e0c93b8a31-1797000723)  
+[Virusscan at Virustotal, cmdprompt.exe 64bit-exe, Check here]( https://www.virustotal.com/gui/url/de8e8d08260ad184d698d5877c18fddd9500b39492beeeea0732db785dadb2da/detection/u-de8e8d08260ad184d698d5877c18fddd9500b39492beeeea0732db785dadb2da-1797000773)  
 [Virusscan at Virustotal, compile_brownout.exe 64bit-exe, Check here]( https://www.virustotal.com/gui/url/df276a006452b9813f1c63551f7032ede437f549522e34545bca39f28afc3583/detection/u-df276a006452b9813f1c63551f7032ede437f549522e34545bca39f28afc3583-1781519150)  
-[Virusscan at Virustotal, getfromclip.exe 64bit-exe, Check here]( https://www.virustotal.com/gui/url/840545518901c3566fd7913adcbe650c577398480d59faec12b39823820ec937/detection/u-840545518901c3566fd7913adcbe650c577398480d59faec12b39823820ec937-1796900708)  
-[Virusscan at Virustotal, hotkeyConverter2.exe 64bit-exe, Check here]( https://www.virustotal.com/gui/url/680037c3c62d22d393f96931f9ca39d7173874bd0eb84df7eccb9d05ea23dc40/detection/u-680037c3c62d22d393f96931f9ca39d7173874bd0eb84df7eccb9d05ea23dc40-1796900759)  
-[Virusscan at Virustotal, internalvariables2.exe 64bit-exe, Check here]( https://www.virustotal.com/gui/url/56c0581afeb608cd65378e1d7c615e3b81c5f9dd4085933e49aeeb697a40d90e/detection/u-56c0581afeb608cd65378e1d7c615e3b81c5f9dd4085933e49aeeb697a40d90e-1796900808)  
+[Virusscan at Virustotal, getfromclip.exe 64bit-exe, Check here]( https://www.virustotal.com/gui/url/840545518901c3566fd7913adcbe650c577398480d59faec12b39823820ec937/detection/u-840545518901c3566fd7913adcbe650c577398480d59faec12b39823820ec937-1797000823)  
+[Virusscan at Virustotal, hotkeyConverter2.exe 64bit-exe, Check here]( https://www.virustotal.com/gui/url/680037c3c62d22d393f96931f9ca39d7173874bd0eb84df7eccb9d05ea23dc40/detection/u-680037c3c62d22d393f96931f9ca39d7173874bd0eb84df7eccb9d05ea23dc40-1797000873)  
+[Virusscan at Virustotal, internalvariables2.exe 64bit-exe, Check here]( https://www.virustotal.com/gui/url/56c0581afeb608cd65378e1d7c615e3b81c5f9dd4085933e49aeeb697a40d90e/detection/u-56c0581afeb608cd65378e1d7c615e3b81c5f9dd4085933e49aeeb697a40d90e-1797000923)  
 [Virusscan at Virustotal, jarstarter.exe 64bit-exe, Check here]( https://www.virustotal.com/gui/url/681c99fc2f623f6e286dcca358c160ab30a26a5cd521f07f7a3432dc37586e53/detection/u-681c99fc2f623f6e286dcca358c160ab30a26a5cd521f07f7a3432dc37586e53-1780669967)  
-[Virusscan at Virustotal, quicksave.exe 64bit-exe, Check here]( https://www.virustotal.com/gui/url/96d29b8ff29df39581415998bcc674bddb33b45b01c4b6e0c7487e0d71abd160/detection/u-96d29b8ff29df39581415998bcc674bddb33b45b01c4b6e0c7487e0d71abd160-1796900858)  
-[Virusscan at Virustotal, showMessage.exe 64bit-exe, Check here]( https://www.virustotal.com/gui/url/6825725c52043018b67892e27074650266f311c756d0b5c1cf258a70925adb80/detection/u-6825725c52043018b67892e27074650266f311c756d0b5c1cf258a70925adb80-1796900909)  
-[Virusscan at Virustotal, soundplay.exe 64bit-exe, Check here]( https://www.virustotal.com/gui/url/7698dd56516eb44073ea1de7d0acfb71c1eff53b1c4ddaaf6a792408cffd991d/detection/u-7698dd56516eb44073ea1de7d0acfb71c1eff53b1c4ddaaf6a792408cffd991d-1796900958)  
-[Virusscan at Virustotal, translateViaGoogle2.exe 64bit-exe, Check here]( https://www.virustotal.com/gui/url/ca6a814e935c0c5d56443d7da74ee2abcf42f97e59919e3c9f86c09624335944/detection/u-ca6a814e935c0c5d56443d7da74ee2abcf42f97e59919e3c9f86c09624335944-1796901263)  
-[Virusscan at Virustotal, volume2.exe 64bit-exe, Check here]( https://www.virustotal.com/gui/url/9906645597895a8deba575ee56b762554925cc546f89a6333843f8cb5d1d491d/detection/u-9906645597895a8deba575ee56b762554925cc546f89a6333843f8cb5d1d491d-1796901313)  
+[Virusscan at Virustotal, quicksave.exe 64bit-exe, Check here]( https://www.virustotal.com/gui/url/96d29b8ff29df39581415998bcc674bddb33b45b01c4b6e0c7487e0d71abd160/detection/u-96d29b8ff29df39581415998bcc674bddb33b45b01c4b6e0c7487e0d71abd160-1797000973)  
+[Virusscan at Virustotal, showMessage.exe 64bit-exe, Check here]( https://www.virustotal.com/gui/url/6825725c52043018b67892e27074650266f311c756d0b5c1cf258a70925adb80/detection/u-6825725c52043018b67892e27074650266f311c756d0b5c1cf258a70925adb80-1797001024)  
+[Virusscan at Virustotal, soundplay.exe 64bit-exe, Check here]( https://www.virustotal.com/gui/url/7698dd56516eb44073ea1de7d0acfb71c1eff53b1c4ddaaf6a792408cffd991d/detection/u-7698dd56516eb44073ea1de7d0acfb71c1eff53b1c4ddaaf6a792408cffd991d-1797001074)  
+[Virusscan at Virustotal, translateViaGoogle2.exe 64bit-exe, Check here]( https://www.virustotal.com/gui/url/ca6a814e935c0c5d56443d7da74ee2abcf42f97e59919e3c9f86c09624335944/detection/u-ca6a814e935c0c5d56443d7da74ee2abcf42f97e59919e3c9f86c09624335944-1797001125)  
+[Virusscan at Virustotal, volume2.exe 64bit-exe, Check here]( https://www.virustotal.com/gui/url/9906645597895a8deba575ee56b762554925cc546f89a6333843f8cb5d1d491d/detection/u-9906645597895a8deba575ee56b762554925cc546f89a6333843f8cb5d1d491d-1797002024)  

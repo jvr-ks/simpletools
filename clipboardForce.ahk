@@ -5,7 +5,7 @@
  * 
  * use UTF-8 BOM codec
  * 
- * Version :  appVersion
+ * Version :  1.00 
  * 
  * Copyright (c) 2025 jvr.de. All rights reserved.
  *
@@ -40,37 +40,40 @@
   *********************************************************************************
 */
 
-; Gdip standard library v1.45 by tic (Tariq Porter) 07/09/11
-; Modifed by Rseding91 using fincs 64 bit compatible Gdip library 5/1/2013
-; Supports: Basic, _L ANSi, _L Unicode x86 and _L Unicode x64
-; Modifed by jvr
-
-#Requires AutoHotkey v1
-
-#NoEnv
-#Warn
+#Requires Autohotkey v2.0
 #SingleInstance Force
+#Warn
 
-#InstallKeybdHook
+;#Include %A_ScriptDir%
 
-#Include %A_ScriptDir%
-
-#Include, Lib\gdipAllpatched.ahk
+#Include "lib\Gdip_All.ahk" ; all files in lib\ are already AHK 2 code!
 
 ;---------------------------------------------------------------
 ; Coordinate mode
 ;--------------------------------------------------------------
-CoordMode, Mouse, Screen
-CoordMode, Pixel, Screen
-CoordMode, ToolTip, Screen
+CoordMode("Pixel", "Screen")
+CoordMode("Mouse", "Screen")
+CoordMode("ToolTip", "Screen")
 
-SetWorkingDir %A_ScriptDir%
+SetTitleMatchMode(2)
+
+SetWorkingDir(A_ScriptDir)
+
+hasParams := A_Args.Length
+if (hasParams != 0){
+  Loop hasParams
+  {
+    if(eq(A_Args[A_index],"remove")){
+      ExitApp 0
+    }
+  }
+}
 
 wrkDir := A_ScriptDir . "\"
 
 appName := "clipboardForce"
-appVersion := "1.05"
-app := appName . " " . appVersion
+appVersion := "1.00"
+app := appName . " " . appVersion . " [ AHK " . A_AhkVersion . " ]"
 
 configFile := A_ScriptDir . "\clipboardForce.ini"
 
@@ -111,16 +114,11 @@ killswitch := iniReadSave("killswitch", "dev", 1)
 
 debug := iniReadSave("debug", "dev", 0)
 
-OnExit("resetCursor")
+OnExit(resetCursor)
 
-OnClipboardChange("ClipChanged" , -1) ; start monitoring
+OnClipboardChange(ClipChanged, -1) ; start monitoring
 
-Hotkey, %ocrHotkey%, ocr, On
-
-Loop % A_Args.Length() {
-  if(eq(A_Args[A_index], "remove"))
-    exit()
-}
+Hotkey(ocrHotkey, ocr, "On")
 
 if (killswitch){
   msg := "OCR select area started,`nHotkey is: " . hotkeyToText(ocrHotkey) . "`nKillSwitch is [Ctrl]+[Escape]"
@@ -132,29 +130,20 @@ msg := msg . "`n`nThe integrated ClipToKeys function uses`n [Ctrl] + [Shift] + [
 
 tipTop(msg, holdtimelong)
 
+hotkey("+^RButton", sendTextAsKeys)
+
+
 return
-;----------------------------------- Esc:: -----------------------------------
-^Esc::
-  settimer, ocrLoop, delete
-  
-  tipTop("""" . app . """ closed and removed from memory!", 3000)
-  sleep, 3000
-  tipTopClose()
-  
-  exitApp
 ;------------------------------------ ocr ------------------------------------
-ocr(){
-  global gdiToken, holdtime, holdtimelong, wrkDir
-  global tesseractPath, lang, psm, imagenameTmp, tesseracOutputbase
-  global theGraphics, theBrush, theImgx, theImgy, theWidth, theHeight, overlayHWND, theHbm, theHdc, theObm
-  global x1, y1, x2, y2, debug
+ocr(*){
+  global
   
   changeCursor()
   
   startGDI()
   
-  Gui, overlay:New, -Caption +E0x80000 +LastFound +AlwaysOnTop +ToolWindow +OwnDialogs HWNDoverlayHWND
-  Gui, overlay:Show, x0 y0 w%A_ScreenWidth% h%A_ScreenHeight%
+  overlay := Gui("-Caption +E0x80000 +LastFound +AlwaysOnTop +ToolWindow +OwnDialogs"), overlayHWND := overlay.Hwnd
+  overlay.Show("x0 y0 w" . A_ScreenWidth . " h" . A_ScreenHeight)
   
   theHbm := CreateDIBSection(A_ScreenWidth, A_ScreenHeight)
   theHdc := CreateCompatibleDC()
@@ -171,28 +160,24 @@ ocr(){
 
   thePen := Gdip_CreatePen(0xffff0000, 3)
 
-  mouseGetPos, x1, y1
+  MouseGetPos(&x1, &y1)
   tooltipText := "Release [y] key or press [ESCAPE] to kill the app!"
   if (debug)
     tooltipText := "Release [y] key or press [ESCAPE] to kill the app! (Mem: " . GetProcessMemoryUsage() . " MB)"
     
-  tooltip, %tooltipText%, x1 + 50, y1 - 50, 2
+  ToolTip(tooltipText, x1 + 50, y1 - 50, 2)
     
-  keywait, y
-  tooltip,,,, 2
-  settimer, ocrLoop, -10
+  ErrorLevel := !KeyWait("y")
+  ToolTip(, , , 2)
+  SetTimer(ocrLoop,-10)
   
-  return
 }
 ;---------------------------------- ocrLoop ----------------------------------
 ocrLoop(){
-  global gdiToken, holdtime, holdtimelong, wrkDir
-  global tesseractPath, lang, psm, imagenameTmp, tesseracOutputbase
-  global theGraphics, theBrush, theImgx, theImgy, theWidth, theHeight, overlayHWND, theHbm, theHdc, theObm
-  global x1, y1, x2, y2, debug
+  global 
   
   if(GetKeyState("Alt", "P")){
-    mouseGetPos, x2, y2
+    MouseGetPos(&x2, &y2)
     Gdip_GraphicsClear(theGraphics)
     
     theImgx := min(x1, x2)
@@ -207,14 +192,16 @@ ocrLoop(){
     if (debug)
       tooltipText := tooltipText .  "(Mem: " . GetProcessMemoryUsage() . " MB)"
       
-    tooltip, %tooltipText%, x2 + 50, y2 - 50, 2
-    settimer, ocrLoop, -10
+    ToolTip(tooltipText, x2 + 50, y2 - 50, 2)
+    SetTimer(ocrLoop,-10)
   } else {
-    settimer, ocrLoop, delete
-    tooltip,,,, 2
+    SetTimer(ocrLoop, 0)
+    ToolTip(, , , 2)
     resetCursor()
   
-    Gui, overlay:Destroy
+    if (isSet(overlay)){
+      Try overlay.Destroy()
+    }
 
     Image := Gdip_Bitmapfromscreen(theImgx "|" theImgy "|" theWidth "|" theHeight)
   
@@ -226,28 +213,29 @@ ocrLoop(){
     DeleteObject(theHbm)
     DeleteDC(theHdc)
     Gdip_DeleteGraphics(theGraphics)
-    StopGDI()
+    ShutdownGdip()
     
     ; Do the OCR
     txtExtension :=  ".txt"
     outputfile := wrkDir . tesseracOutputbase . txtExtension
     
     if (FileExist(outputfile))
-      FileDelete, %outputfile% 
+      Try FileDelete(outputfile)
 
     if (FileExist(tesseractPath)){
-      runWait %tesseractPath% %imagenameTmp% %tesseracOutputbase% -l %lang% --psm %psm%,, Hide
+      RunWait(tesseractPath " " imagenameTmp " " tesseracOutputbase " -l " lang " --psm " psm, , "Hide")
       data := ""
       if (FileExist(outputfile)){
-        FileRead, data, %outputfile%
-        if (!ErrorLevel){
+        try {
+          data := FileRead(outputfile)
           tipTop(data, holdtimelong)
-          clipboard := data
-        } else {
-          tipTop("OCR-error occured, something went wrong!", holdtime)
+          A_Clipboard := data
+        } catch as e {
+          MsgBox "An error (OCR-error) was thrown!`nSpecifically: " e.Message
+          Exit
         }
       } else {
-        tipTop("Tesseract-error occured, produced no output!", holdtime)
+        tipTop("Tesseract-error occured (missing file: " outputfile "), produced no output!", holdtime)
       }
     } else {
       tipTop("Tesseract installation missing, file " . tesseractPath . " not found!", holdtime)
@@ -257,7 +245,7 @@ ocrLoop(){
   return
 }
 ;-------------------------------- resetCursor --------------------------------
-resetCursor(){
+resetCursor(*){
   global cursorChanged
 
   if (cursorChanged)
@@ -267,10 +255,10 @@ resetCursor(){
 }
 ;-------------------------------- iniReadSave --------------------------------
 iniReadSave(name, section, defaultValue){
-  global configFile
+  global
   
   r := ""
-  IniRead, r, %configFile%, %section%, %name%, %defaultValue%
+  r := IniRead(configFile, section, name, defaultValue)
   if (r == "" || r == "ERROR")
     r := defaultValue
     
@@ -281,9 +269,9 @@ iniReadSave(name, section, defaultValue){
 }
 ;------------------------------- changeCursor -------------------------------
 changeCursor(){
-  global cursorChanged
+  global
 
-  NULL=
+  NULL:=""
   IDC_APPSTARTING := 32650
   IDC_HAND := 32649
   IDC_ARROW := 32512
@@ -300,38 +288,38 @@ changeCursor(){
   IDC_UPARROW := 32516
   IDC_WAIT := 32514
 
-  result1 := DllCall("LoadCursor", "Uint", NULL, "Int", IDC_CROSS, "Uint")
-  result2 := DllCall("SetSystemCursor", "Uint", result1, "Int", IDC_ARROW, "Uint")
+  hCursor := DllCall("LoadCursorW", "Ptr", 0, "Int", IDC_CROSS, "Ptr")
+  DllCall("SetSystemCursor", "Ptr", hCursor, "UInt", IDC_ARROW, "Int")
+
   cursorChanged := !cursorChanged
-  
-  return
 }
 ;--------------------------------- startGDI ---------------------------------
 startGDI(){
-  global gdiToken
+  global 
 
-  if (gdiToken != 0){
-    tipTop("Gdi already running!", 3000)
-  } else {
-    gdiToken := Gdip_Startup(1)
-    
-    If (gdiToken == 0) {
-      MsgBox, 48, gdiplus error!, Gdiplus failed to start. File "Gdip_All_patched.ahk" missing? Please ensure you have gdiplus on your system
-      exit()
-    }
+  gdiToken := Gdip_Startup()
+  If (!gdiToken){
+    MsgBox("Gdiplus failed to start. Please ensure you have gdiplus on your system")
+    ExitApp(1)
   }
-  
-  return
 }
 ;---------------------------------- stopGDI ----------------------------------
 stopGDI(){
-  global gdiToken
+; already AHK 2
+  global
   
   DllCall("CloseClipboard")
   Gdip_Shutdown(gdiToken)
   gdiToken := 0
+}
+;------------------------------- ShutdownGdip -------------------------------
+ShutdownGdip() {
+  global
   
-  return
+  if (!gdiToken)
+    return
+
+  Gdip_Shutdown(gdiToken)
 }
 ;------------------------------------ eq ------------------------------------
 eq(a, b) {
@@ -342,22 +330,22 @@ eq(a, b) {
 ;--------------------------------- tipTop ---------------------------------
 tipTop(msg, t := 3000, n := 1){
 
-  s := StrReplace(msg,"^",",")
+  s := StrReplace(msg, "^", ",")
   
   toolX := Floor(A_ScreenWidth / 2)
   toolY := 2
 
-  ToolTip,%s%, toolX, toolY, n
+  ToolTip(s, toolX, toolY, n)
   
-  WinGetPos, X,Y,W,H, ahk_class tooltips_class32
+  WinGetPos(&X, &Y, &W, &H, "ahk_class tooltips_class32")
 
   toolX := (A_ScreenWidth / 2) - W / 2
   
-  ToolTip,%s%, toolX, toolY, n
+  ToolTip(s, toolX, toolY, n)
   
   if (t > 0){
     tvalue := -1 * t
-    SetTimer,tipTopClose,%tvalue%
+    SetTimer(tipTopClose,tvalue)
   }
   
   return
@@ -365,31 +353,26 @@ tipTop(msg, t := 3000, n := 1){
 ;------------------------------ tipTopClose ------------------------------
 tipTopClose(){
   
-  Loop, 20
+  Loop 20
   {
-    ToolTip,,,,%A_Index%
+    ToolTip(, , , A_Index)
   }
   
   return
 }
 ;----------------------------------- exit -----------------------------------
 exit() {
-  global app
-  global holdtime, holdtimeshort, holdtimelong
-  global gdiToken
+  global 
   
   Static CCM_SETCOLORSCHEME := 0x2002 ; (CCM_FIRST + 2) lParam is color scheme
 
-  tipTop("""" . app . """ closed and removed from memory!", holdtimelong)
+  tipTop("`"" . app . "`" closed and removed from memory!", holdtimelong)
   
-  stopGDI()
+  ShutdownGdip()
+   
+  Sleep(3000)
   
-  if (gdiToken != "")
-    Gdip_Shutdown(gdiToken)
-  
-  sleep, 3000
-  
-  ExitApp
+  ExitApp()
 }
 ;------------------------------ hkToDescription ------------------------------
 hkToDescription(c) {
@@ -420,26 +403,26 @@ hkToDescription(c) {
 ;------------------------------- hotkeyToText -------------------------------
 hotkeyToText(h) {
   
-  StringLower,h,h
+  h := StrLower(h)
   
   ; h := extractHotkey(h)
   
   isOff := ""
   if (InStr(h, "off") > 0){
-    h := RegExReplace(h, "i)off" , "")
+    h := RegExReplace(h, "i)off", "")
     isOff := " (is off!)"
   }
   
   if (InStr(h, "tab") > 0){
-    h := RegExReplace(h, "i)alt & tab" , "$")
+    h := RegExReplace(h, "i)alt & tab", "$")
   }
   
   hk := StrSplit(StrRev(h))
   s := ""
-  l := hk.Length() - 1
+  l := hk.Length - 1
   
   
-  Loop, % l
+  Loop l
   {
     s := hkToDescription(hk[A_Index + 1]) . " + " . s
   }
@@ -448,51 +431,53 @@ hotkeyToText(h) {
   return s . isOff
 }
 ;---------------------------------- StrRev ----------------------------------
-StrRev(in) {
-  DllCall("msvcrt\_" (A_IsUnicode ? "wcs":"str") "rev", "UInt",&in, "CDecl")
-  return in
+StrRev(inp) {
+  out := ""
+  Loop Parse, inp
+    out := A_LoopField out
+  return out
 }
 ;--------------------------- GetProcessMemoryUsage ---------------------------
 GetProcessMemoryUsage() {
-    PID := DllCall("GetCurrentProcessId")
-    size := 440
-    VarSetCapacity(pmcex,size,0)
-    ret := ""
-    
-    hProcess := DllCall( "OpenProcess", UInt,0x400|0x0010,Int,0,Ptr,PID, Ptr )
-    if (hProcess)
-    {
-        if (DllCall("psapi.dll\GetProcessMemoryInfo", Ptr, hProcess, Ptr, &pmcex, UInt,size))
-            ret := Round(NumGet(pmcex, (A_PtrSize=8 ? "16" : "12"), "UInt") / 1024**2, 2)
-        DllCall("CloseHandle", Ptr, hProcess)
-    }
-    return % ret
+  ; PROCESS_MEMORY_COUNTERS_EX:
+  ; 2 DWORDs + 9 SIZE_T-Fields
+  counters := Buffer(8 + 9 * A_PtrSize, 0)
+  NumPut("UInt", counters.Size, counters)
+
+  ok := DllCall(
+    "Psapi\GetProcessMemoryInfo",
+    "Ptr", -1,                 ; Pseudo-handle for the current process
+    "Ptr", counters,
+    "UInt", counters.Size,
+    "Int"
+  )
+
+  if !ok
+    throw OSError()
+
+  ; PrivateUsage is the last field in the structure
+  bytes := NumGet(counters, 8 + 8 * A_PtrSize, A_PtrSize = 8 ? "UInt64" : "UInt")
+  return Format("{:.1f} MB", bytes / 1024**2)
 }
 ;-------------------------------- ClipChanged --------------------------------
 ClipChanged(DataType) {
-  global ClipboardDataType
+  global
   
   ClipboardDataType := DataType
 }
-;---------------------------------------------------------------
-; clipToKeys functionality
-;---------------------------------------------------------------
-;
-; Shift + Ctrl + Right-Mouse-Button:
-;
-;---------------------------------- RButton ----------------------------------
-+^RButton::
-  global ClipboardDataType
+;-------------------------------- sendTextAsKeys --------------------------------
+sendTextAsKeys(ThisHotkey, *) {
+  global
+  
   if (ClipboardDataType = 0) {
       tipTop("clipToKeys warning:`nClipboard contains no data!")
   } else if (ClipboardDataType = 1) {
-      contents := Clipboard
-      SetKeyDelay, 20, 2
-      SendEvent {Text} %contents%       ; send literal text {Text}
+      contents := A_Clipboard
+      SetKeyDelay(20, 2)
+      SendEvent("{Text} " contents)       ; send literal text {Text}
   } else {
       tipTop("clipToKeys ERROR:`nClipboard contains non-text data!", 4000)
   }
-  
-return
+}
 ;----------------------------------------------------------------------------
 
