@@ -6,7 +6,7 @@ rem AHK 2
 
 SET appname=brownout
 
-rem call %appname%.exe remove
+call %appname%.exe remove
 
 call "C:\Program Files\AutoHotkey\Compiler\Ahk2Exe.exe" /in %appname%.ahk /out %appname%.exe /icon "simpletools.ico" /base "C:\Program Files\AutoHotkey\v2\AutoHotkey64.exe"
 
